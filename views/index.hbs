@@ -1,0 +1,45 @@
+<div class="todo-container">
+  {{#if todos}}
+    <div class="actions">
+    <a href="/add" class="btn btn-primary">+ Add New Todo</a>
+    </div>
+    <div class="todos-list">
+      {{#each todos}}
+        <div class="todo-item {{#if this.completed}}completed{{/if}}">
+          <div class="todo-content">
+            <h3>{{this.title}}</h3>
+            {{#if this.description}}
+              <p class="description">{{this.description}}</p>
+            {{/if}}
+            <small class="timestamp">
+              Created: {{formatDate this.createdAt}}
+            </small>
+          </div>
+
+          <div class="todo-actions">
+            <form method="POST" action="/toggle/{{this._id}}" class="form-inline">
+              <button type="submit" class="btn btn-toggle {{#if this.completed}}btn-undo{{else}}btn-check{{/if}}">
+                {{#if this.completed}}
+                  Undo
+                {{else}}
+                  Complete
+                {{/if}}
+              </button>
+            </form>
+
+            <a href="/edit/{{this._id}}" class="btn btn-edit">Edit</a>
+
+            <form method="POST" action="/delete/{{this._id}}" class="form-inline" onsubmit="return confirm('Are you sure you want to delete this todo?');">
+              <button type="submit" class="btn btn-delete">Delete</button>
+            </form>
+          </div>
+        </div>
+      {{/each}}
+    </div>
+  {{else}}
+    <div class="empty-state">
+      <p>🎉 No todos yet! Create one to get started.</p>
+      <a href="/add" class="btn btn-primary">Create Your First Todo</a>
+    </div>
+  {{/if}}
+</div>
